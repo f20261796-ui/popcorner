@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>PopCorner logic tests</title><style>body{font:16px/1.6 system-ui;margin:32px}li.bad{color:#b00020;font-weight:700}</style>
+<h1 id="sum">Running…</h1><ol id="out"></ol><script src="../src/logic.js"></script><script>
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b), ids=l=>l.list.map(x=>x.id).join(), it=(id,ts)=>({id,ts,text:id});
+const T={
+'Both sides add while apart: everything is kept':()=>ids(mergeList({list:[it('a',1),it('b',2)],del:[]},{list:[it('a',1),it('c',3)],del:[]}))==='a,b,c',
+'A removed film stays removed':()=>ids(mergeList({list:[it('b',2)],del:['a']},{list:[it('a',1),it('b',2)],del:[]}))==='b',
+'Merging in either order gives the same list':()=>{const x={list:[it('a',1),it('c',3)],del:['b']},y={list:[it('b',2),it('d',4)],del:['c']};return ids(mergeList(x,y))===ids(mergeList(y,x))&&ids(mergeList(x,y))==='a,d'},
+'Merging twice changes nothing':()=>{const x={list:[it('a',1)],del:['z']},y={list:[it('b',2)],del:[]},m=mergeList(x,y);return same(m,mergeList(m,y))},
+'Broken items are skipped':()=>ids(mergeList({list:[null,{},it('a',1)]},{}))==='a',
+'Two reviews of one film are both kept':()=>{const m=mergeList({list:[{id:'f',ts:1,reviews:{A:{h:5}}}],del:[]},{list:[{id:'f',ts:1,reviews:{B:{h:3}}}],del:[]},mergeLogItem);return Object.keys(m.list[0].reviews).join()==='A,B'},
+'In sync: nothing changes':()=>same(syncPlan({a:'tick',time:10,rate:1},10.05,0),{paused:false,rate:1,seek:null}),
+'Slightly ahead: slows down, no jump':()=>{const p=syncPlan({a:'tick',time:10,rate:1},10.5,0);return p.seek===null&&p.rate<1&&p.rate>=.94},
+'Slightly behind: speeds up, no jump':()=>{const p=syncPlan({a:'tick',time:10,rate:1},9.5,0);return p.seek===null&&p.rate>1&&p.rate<=1.06},
+'Far off: jumps to the right place':()=>syncPlan({a:'tick',time:10,rate:1},3,.2).seek===10.1,
+'Pause lands on the exact frame':()=>same(syncPlan({a:'pause',time:42,paused:true,rate:1},42.6,.4),{paused:true,rate:1,seek:42}),
+'Travel time is counted':()=>syncPlan({a:'seeked',time:100,rate:2},0,.5).seek===100.5,
+};
+let ok=0,n=0;for(const[k,f]of Object.entries(T)){n++;let p=false;try{p=f()===true}catch(e){}ok+=p;const li=document.createElement('li');li.textContent=(p?'Pass: ':'FAIL: ')+k;if(!p)li.className='bad';out.append(li)}
+sum.textContent=`${ok} of ${n} passed`;window.result={ok,n,fails:[...document.querySelectorAll('.bad')].map(x=>x.textContent)}</script></html>
