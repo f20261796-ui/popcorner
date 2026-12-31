@@ -16,7 +16,7 @@ No sign-up. Create a room, share the link, and people join.
 
 ## Two-person room
 
-https://popcorner-beta.vercel.app/us/ is the earlier version for two people, with the couple extras: kiss cam, blanket, holding hands, love notes, moods and the photo booth. It is one self-contained file, `us/index.html`. Its rooms are separate from the group rooms, but on the same device the two versions share your name, lists, settings and photos.
+https://popcorner-beta.vercel.app/us/ is the earlier version for two people. It has the couple extras that the group room doesn't: kiss cam, blanket, holding hands, love notes and moods. It is one self-contained file, `us/index.html`. Its rooms are separate from the group rooms, but on the same device the two versions share your name, lists, settings and photos.
 
 ## How it works
 
