@@ -14,6 +14,10 @@ No sign-up. Create a room, share the link, and people join.
 - **Extras.** Reactions, a soundboard, a break timer and group snapshots.
 - **Keyboard.** `M` mute, `V` camera, `F` fullscreen, `C` chat, `I` connection stats. The full list is in Settings.
 
+## Two-person room
+
+https://popcorner-beta.vercel.app/us/ is the earlier version for two people, with the couple extras: kiss cam, blanket, holding hands, love notes, moods and the photo booth. It is one self-contained file, `us/index.html`. Its rooms are separate from the group rooms, but on the same device the two versions share your name, lists, settings and photos.
+
 ## How it works
 
 ```mermaid
@@ -49,6 +53,7 @@ src/cams.js  media.js  controls.js  lobby.js  state.js
 src/lists.js  extras.js  snapshots.js  stats.js  sync-extras.js
 vendor/             PeerJS
 tests/              logic tests and a four-person browser test
+us/index.html       the two-person version, in one file
 ```
 
 ## Run it
